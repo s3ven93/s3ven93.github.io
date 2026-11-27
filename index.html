@@ -3,62 +3,149 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Maxtier Games</title>
-<meta name="description" content="Maxtier Games, makers of Konnekt: Flow Puzzle. Support and contact.">
+<title>Konnekt: Flow Puzzle | Maxtier Games</title>
+<meta name="description" content="Konnekt: Flow Puzzle by Maxtier Games. Connect the dots and fill the board. 13 ways to play and 5,980 levels, each with exactly one solution.">
+<link rel="canonical" href="https://maxtiergames.com/">
 <link rel="icon" href="app-icon.png">
+<link rel="apple-touch-icon" href="app-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Maxtier Games">
+<meta property="og:title" content="Konnekt: Flow Puzzle">
+<meta property="og:description" content="Connect the dots, fill the board. 13 ways to play, 5,980 levels, each with exactly one solution.">
+<meta property="og:url" content="https://maxtiergames.com/">
+<meta property="og:image" content="https://maxtiergames.com/app-icon.png">
+<meta name="twitter:card" content="summary">
 <style>
-  :root { --bg: #ffffff; --fg: #1d1d1f; --muted: #555; --accent: #2a6df4; --rule: #e3e3e3; --card: #f5f6f8; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #0b1020; --fg: #ececf0; --muted: #a8a8b0; --accent: #7aa7ff; --rule: #2c2c30; --card: #151b2e; }
+  :root {
+    --bg: #f6f7fb; --fg: #161a24; --muted: #5a6172; --accent: #2f8cff; --accent2: #ff8a1f;
+    --card: #ffffff; --rule: #e3e6ee; --chip: #eef2fb;
   }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #0b1020; --fg: #ecedf3; --muted: #a3a9ba; --accent: #5aa5ff; --accent2: #ff9d45;
+            --card: #141b2f; --rule: #232b44; --chip: #1b2440; }
+  }
+  * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--fg);
          font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  main { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
-  .studio { color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85em; margin: 0 0 24px; }
-  .app { display: flex; gap: 20px; align-items: center; margin-bottom: 24px; }
-  .app img { width: 96px; height: 96px; border-radius: 22px; flex: none; }
-  h1 { font-size: 1.8em; line-height: 1.2; margin: 0 0 4px; }
-  h2 { font-size: 1.2em; margin: 32px 0 8px; padding-top: 16px; border-top: 1px solid var(--rule); }
-  .tag { color: var(--muted); margin: 0; }
   a { color: var(--accent); word-break: break-word; }
-  .card { background: var(--card); border-radius: 14px; padding: 16px 20px; margin: 12px 0; }
-  ul { padding-left: 1.3em; }
-  li { margin: 6px 0; }
-  footer { margin-top: 48px; color: var(--muted); font-size: 0.9em; }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .studio { font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.85em; color: var(--muted); }
+  nav a { margin-left: 18px; text-decoration: none; color: var(--muted); font-size: 0.95em; }
+  nav a:hover { color: var(--fg); }
+
+  .hero { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding: 40px 0 48px; }
+  .hero img { width: 148px; height: 148px; border-radius: 34px; box-shadow: 0 18px 50px rgba(47,140,255,0.25); }
+  .hero h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: 0 0 10px; }
+  .hero p { margin: 0 0 18px; color: var(--muted); font-size: 1.1em; max-width: 34em; }
+  .soon { display: inline-block; padding: 10px 18px; border-radius: 999px; background: var(--fg); color: var(--bg);
+          font-weight: 600; font-size: 0.95em; }
+  .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+  .stat { background: var(--chip); border-radius: 12px; padding: 8px 14px; font-size: 0.92em; }
+  .stat b { color: var(--fg); }
+
+  section { padding: 36px 0; border-top: 1px solid var(--rule); }
+  h2 { font-size: 1.5em; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 22px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 16px 18px; }
+  .card h3 { margin: 0 0 4px; font-size: 1.05em; display: flex; align-items: center; gap: 8px; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.95em; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; flex: none; }
+  .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .support { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 18px 20px; margin: 8px 0 18px; }
+  ul.faq { padding-left: 1.2em; margin: 0; }
+  ul.faq li { margin: 8px 0; }
+  footer { border-top: 1px solid var(--rule); padding: 24px 0 48px; color: var(--muted); font-size: 0.9em;
+           display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; }
+  footer a { color: var(--muted); }
+
+  @media (max-width: 600px) {
+    .hero { grid-template-columns: 1fr; text-align: center; gap: 18px; padding-top: 24px; }
+    .hero img { margin: 0 auto; width: 120px; height: 120px; border-radius: 28px; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .stats { justify-content: center; }
+    nav a { margin-left: 12px; }
+  }
 </style>
 </head>
 <body>
-<main>
-<p class="studio">Maxtier Games</p>
+<div class="wrap">
+  <header class="top">
+    <span class="studio">Maxtier Games</span>
+    <nav><a href="#modes">Modes</a><a href="#support">Support</a><a href="privacy-policy.html">Privacy</a></nav>
+  </header>
 
-<div class="app">
-  <img src="app-icon.png" alt="Konnekt app icon">
-  <div>
-    <h1>Konnekt: Flow Puzzle</h1>
-    <p class="tag">Connect the dots, fill the board. Thirteen ways to play, hundreds of levels with exactly one solution each.</p>
+  <div class="hero">
+    <img src="app-icon.png" alt="Konnekt app icon: an infinity sign made of a blue and an orange flow">
+    <div>
+      <h1>Konnekt: Flow Puzzle</h1>
+      <p>Draw a pipe between each pair of matching dots. Connect every colour, fill the whole board, and don't let your pipes cross. Easy to learn, hard to put down.</p>
+      <span class="soon">Coming soon to the App Store</span>
+      <div class="stats">
+        <span class="stat"><b>13</b> ways to play</span>
+        <span class="stat"><b>5,980</b> levels</span>
+        <span class="stat"><b>1</b> solution per level</span>
+        <span class="stat"><b>6&times;6</b> to <b>11&times;11</b> boards</span>
+      </div>
+    </div>
   </div>
+
+  <section id="modes">
+    <h2>13 ways to play</h2>
+    <p class="lead">Every mode has 460 levels across six difficulties, from Beginner to Master.</p>
+    <div class="grid">
+      <div class="card"><h3><span class="dot" style="background:#2f8cff"></span>Classic</h3><p>Connect every colour and fill the board.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#ff3b4e"></span>Holes</h3><p>Boards with missing cells, in all kinds of shapes.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#ffd42a"></span>Bridges</h3><p>Two flows cross here, one over the other.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#22c55e"></span>Warps</h3><p>Leave one edge and come back on the other side.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#ff8a1f"></span>Portals</h3><p>Step in one portal, come out the other.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#a259ff"></span>Pairs</h3><p>Four dots, two flows. Find the right partners.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#2fe0f0"></span>Limited Bridges</h3><p>A few bridges. You decide where they go.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#ff6fd0"></span>Colour Mixing</h3><p>Two colours meet and become a third.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#0f8f86"></span>Territory</h3><p>Every flow must fill the same number of cells.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#b6f03c"></span>Path Budget</h3><p>All flows share a limited number of turns.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#8c96a8"></span>Colorless Dots</h3><p>Grey dots pair up however you decide.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#5b5bd6"></span>Memory</h3><p>The dots fade away. Draw from memory.</p></div>
+      <div class="card"><h3><span class="dot" style="background:#e8c39a"></span>Mirror</h3><p>Every flow has a twin. Draw one and the other follows.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Why you'll keep playing</h2>
+    <p class="lead">A calm puzzle that stays fair from the first level to the last.</p>
+    <div class="features">
+      <div class="card"><h3>Always solvable by logic</h3><p>Every level is checked by computer to have exactly one solution. No guessing.</p></div>
+      <div class="card"><h3>Daily &amp; Weekly challenges</h3><p>A new puzzle every day and a seven-puzzle journey every week.</p></div>
+      <div class="card"><h3>Achievements &amp; stats</h3><p>Track streaks, best times and perfect solves.</p></div>
+      <div class="card"><h3>Hints when you need them</h3><p>Nudge, next steps or a whole flow. 3 free hints every day.</p></div>
+      <div class="card"><h3>Play your way</h3><p>Colour themes, colour-blind symbols, high contrast and a left-handed layout.</p></div>
+      <div class="card"><h3>No account needed</h3><p>No sign-up. Your progress stays on your device.</p></div>
+    </div>
+  </section>
+
+  <section id="support">
+    <h2>Support</h2>
+    <p class="lead">Questions, a level you think is broken, or a problem with a purchase? Email us and we'll get back to you.</p>
+    <div class="support"><strong><a href="mailto:support@maxtiergames.com">support@maxtiergames.com</a></strong></div>
+    <ul class="faq">
+      <li><strong>How do I get hints?</strong> You get 3 free hints a day. After that you can watch a short video for each extra hint.</li>
+      <li><strong>I bought Remove Ads on another device.</strong> Open Settings &gt; Ads &gt; <em>Restore purchases</em> while signed in with the same Apple ID.</li>
+      <li><strong>How do I change my ad privacy choices?</strong> Open Settings &gt; Ads &gt; <em>Privacy choices</em> (where available), or iPhone Settings &gt; Privacy &amp; Security &gt; Tracking.</li>
+      <li><strong>Where is my progress saved?</strong> Only on your device. Deleting the app deletes your progress.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>About Maxtier Games</h2>
+    <p class="lead">Maxtier Games is a small independent studio making clean, thoughtful puzzle games that are easy to pick up and fair to the last level. Konnekt is our first game.</p>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 Maxtier Games</span>
+    <span><a href="privacy-policy.html">Privacy Policy</a> &middot; <a href="terms-of-use.html">Terms of Use</a> &middot; <a href="mailto:support@maxtiergames.com">Contact</a></span>
+  </footer>
 </div>
-
-<h2>Support</h2>
-<p>Questions, a level you think is broken, or a problem with a purchase? Email us and we'll get back to you:</p>
-<div class="card"><strong><a href="mailto:support@maxtiergames.com">support@maxtiergames.com</a></strong></div>
-
-<h2>Common questions</h2>
-<ul>
-  <li><strong>How do I get hints?</strong> You get 3 free hints a day. After that you can watch a short video for each extra hint.</li>
-  <li><strong>I bought Remove Ads on another device.</strong> Open Settings &gt; Ads &gt; <em>Restore purchases</em> while signed in with the same Apple ID.</li>
-  <li><strong>How do I change my ad privacy choices?</strong> Open Settings &gt; Ads &gt; <em>Privacy choices</em> (where available), or iPhone Settings &gt; Privacy &amp; Security &gt; Tracking.</li>
-  <li><strong>Where is my progress saved?</strong> Only on your device. Deleting the app deletes your progress.</li>
-</ul>
-
-<h2>Legal</h2>
-<ul>
-  <li><a href="privacy-policy.html">Privacy Policy</a></li>
-  <li><a href="terms-of-use.html">Terms of Use</a></li>
-</ul>
-
-<footer>&copy; 2026 Maxtier Games</footer>
-</main>
 </body>
 </html>
